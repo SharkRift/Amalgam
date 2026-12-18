@@ -90,20 +90,77 @@ BSP-only code on their own** — that is the experiment's central result so far.
 - The contributed personalities are represented by their **declared capability
   sets**, not their source code. Porting seL4/Zephyr/Redox implementations is
   future work.
-- No IPC endpoint implementation, no network stack, no relibc/POSIX layer.
+- Foreign kernels in `graft_core` are **descriptors only**. A Darwin-shaped
+  target profile is a coverage model, not imported XNU source and not a
+  licensing judgement about any upstream kernel.
+- No kernel-level IPC endpoint, network stack, or relibc/POSIX layer. Host-side
+  reference backends in `dispatch_core` have state, but they are not upstream
+  implementations and cannot serve real processes.
 
 ## VI. Verification
 
-- 42 host tests green: `fusion_core` 13, `smp_core` 19, `forge` 10.
+- 59 library tests green; standalone suites are `fusion_core` 13, `smp_core`
+  19, `graft_core` 12, plus the full library run including `dispatch_core`.
 - `mise run check` passes (format audit, full build, all suites).
-- `cargo run --bin amalgam-demo` prints all three forge paths with 0 illegal
-  transitions and the expected verdicts.
+- The C descriptor example compiles with `clang -std=c11 -Wall -Wextra
+  -fsyntax-only`; C static asserts pin the ABI layout to the Rust `#[repr(C)]`
+  struct.
+- `cargo run --bin amalgam-demo` prints all six paths: three forge verdicts
+  with 0 illegal transitions, a Darwin fit of 12/12 with 0 missing, a
+  step-by-step mount trace, and a SuperKernel workload with real state changes.
 - Dual management: `mise` is the single source of truth; `just` is a pure
   front door that delegates every recipe to mise.
 
-## VII. Direction
+## VII. Grafts: a big target, a tiny carrier
 
-Once the fused image boots, the plan is to write further small kernels
+The behemoth problem is solved by refusing to make the carrier a behemoth.
+`graft_core` defines a fixed-size, language-neutral `am_graft_t`: magic, ABI,
+language, license tag, capability claims, service classes, SMP flags and stable
+implementation IDs. C emits the same bytes as Rust; the header carries static
+asserts so the two sides cannot silently drift.
+
+A registry installs descriptors, rejects malformed or duplicate ones without
+half-writing a slot, and resolves each capability by an explicit rule: higher
+class wins, then SMP-safety, then install order. That keeps the carrier small
+and the policy auditable. The demo footprint is 160 bytes per graft descriptor
+and 8 bytes per capability record; the fixed carrier metadata is printed by
+the demo rather than guessed in prose.
+
+Darwin parity is modelled as 12 required capabilities — scheduler, IPC,
+memory, VFS, device, security, power, time, network, userspace, IOKit and dyld —
+plus optional debug. The current descriptor catalog covers all 12 using seven
+kernels: xnu, linux, freebsd, malus, sel4, zephyr and redox. This proves the
+*composition surface*, not the existence of those implementations inside
+Amalgam. That gate is now open: `dispatch_core` binds each winner to a live
+backend.
+
+## VIII. Dispatch: from verdict to work
+
+`dispatch_core` defines a uniform, C-shaped service call:
+`invoke(cap, op, arg) -> u32`. The service ids and op codes are mirrored in
+`include/amalgam/dispatch.h`, so a C graft knows what its backend must answer.
+`SuperKernel::from_registry` walks the graft winners and binds each one to a
+stateful reference backend:
+
+- Linux-shaped CFS scheduler: weighted vruntime, interactive tasks win ties;
+- Mach-shaped IPC port queue and seL4-style synchronous endpoint;
+- bump allocator, byte-array VFS (xnu append / redox ring), loopback network;
+- power states, clock, security checks, process table, IOKit mask, dyld table,
+  debug counter and a device port reader.
+
+These are deliberately small reference implementations of the *interface
+shape*. They are real state machines — the demo submits tasks, sends `0xbeef`
+through IPC, allocates `0x1000`, writes/reads `'A'`, moves power to state 2,
+advances time to 7 and loops back a `0x1234` packet — but no upstream kernel
+source is linked. The point is to make fusion testable as behaviour, not only
+as a manifest.
+
+## IX. Direction
+
+Next: move this dispatch table from the host into the kernel boot path with
+actual LAPIC ids and AP trampoline execution, then replace reference backends
+with real implementations one slot at a time. Once the fused image boots, write
+further small kernels
 (micro- and monolithic) and fuse them into Amalgam, then fold the result back
 into Malus as a new Malus. Amalgam stays an independent kernel throughout — it
 is a fusion *source* and *proving ground*, never a Malus branch.

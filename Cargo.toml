@@ -4,7 +4,7 @@ version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-only"
 authors = ["Nutmeg <nutmeg916@users.noreply.github.com>"]
-description = "An independent hybrid kernel: fuse seL4 / Zephyr / Redox / Malus personalities into one kernel"
+description = "An independent hybrid kernel: fuse personalities and C/Rust kernel grafts into a tiny carrier"
 repository = "https://github.com/SharkRift/Amalgam"
 
 [lib]

@@ -12,7 +12,7 @@ set shell := ["bash", "-uc"]
 default:
     @just --list
 
-# Host logic suites (fusion, forge, SMP).
+# Host logic suites (fusion, forge, SMP, foreign grafts).
 test:
     mise run test
 
