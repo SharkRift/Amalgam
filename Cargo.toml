@@ -1,0 +1,21 @@
+[package]
+name = "amalgam"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-only"
+authors = ["Nutmeg <nutmeg916@users.noreply.github.com>"]
+description = "An independent hybrid kernel: fuse seL4 / Zephyr / Redox / Malus personalities into one kernel"
+repository = "https://github.com/SharkRift/Amalgam"
+
+[lib]
+name = "amalgam"
+path = "src/lib.rs"
+
+[[bin]]
+name = "amalgam-demo"
+path = "src/main.rs"
+
+[dependencies]
+
+[profile.release]
+panic = "abort"

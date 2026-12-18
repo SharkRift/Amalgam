@@ -1,0 +1,37 @@
+[tools]
+rust = "nightly"
+
+[tasks.build]
+description = "Build the Amalgam library and host-demo binary"
+run = "cargo build"
+
+[tasks.demo]
+description = "Run the one-command forge demo: fused manifest + SMP topology + verdict"
+run = "cargo run --quiet --bin amalgam-demo"
+
+[tasks.test]
+description = "Host logic suites: fusion_core, smp_core, forge"
+run = """
+set -e
+rustc --test --edition 2021 src/fusion_core.rs -o /tmp/amalgam-fusion-test
+/tmp/amalgam-fusion-test --test-threads=1
+rustc --test --edition 2021 src/smp_core.rs -o /tmp/amalgam-smp-test
+/tmp/amalgam-smp-test --test-threads=1
+cargo test --lib
+"""
+
+[tasks.check]
+description = "Format audit + full build + all host tests"
+run = """
+set -e
+cargo fmt -- --check
+cargo build
+mise run test
+"""
+
+[tasks.clean]
+description = "Remove build trees and temp test binaries"
+run = """
+rm -rf target
+rm -f /tmp/amalgam-fusion-test /tmp/amalgam-smp-test
+"""
