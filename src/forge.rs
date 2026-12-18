@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: BSD-3-Clause
 //! # Forge — bind the fused manifest to an SMP machine
 //!
 //! `fusion_core` answers "what is in the kernel"; `smp_core` answers "how many

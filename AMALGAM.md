@@ -164,3 +164,13 @@ further small kernels
 (micro- and monolithic) and fuse them into Amalgam, then fold the result back
 into Malus as a new Malus. Amalgam stays an independent kernel throughout — it
 is a fusion *source* and *proving ground*, never a Malus branch.
+
+## X. Licensing perimeter
+
+The code is BSD-3-Clause; the identity is not. This is the Chromium shape:
+a permissive core that closed distributions may build on, with the name held
+back. `LICENSE` carries the code terms; [BRAND.md](BRAND.md) records the
+trademark boundary, the v0.1.0 GPL→BSD relicense and its one legal assumption,
+and what is deliberately absent (CLA, commercial dual-license, trademark
+registration). The graft descriptors are capability claims, not imported source,
+so no upstream kernel's copyleft attaches here.

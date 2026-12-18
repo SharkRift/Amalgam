@@ -4,7 +4,8 @@
 Zephyr, Redox, Malus — into one kernel: shared subsystems are deduplicated,
 distinct ones are kept, and subsystems nobody requested are pruned.
 
-- License: GPL-3.0-only. See [LICENSE](LICENSE).
+- License: BSD-3-Clause for all code. See [LICENSE](LICENSE).
+- Name and marks: reserved, not covered by the code license. See [BRAND.md](BRAND.md).
 - Owner: [Nutmeg](https://github.com/nutmeg916), under [SharkRift](https://github.com/SharkRift).
 - Full design: [AMALGAM.md](AMALGAM.md).
 
@@ -125,3 +126,11 @@ upstream implementation is linked and nothing boots yet. The real trampoline
 (APs executing SIPI and entering long mode), real LAPIC MMIO, kernel-level
 syscall/ABI dispatch and real device drivers are the next steps — see
 [AMALGAM.md](AMALGAM.md).
+
+## Licensing and brand
+
+The code is BSD-3-Clause: fork it, modify it, ship it closed, sell it — the
+license permits all of that. The names "Amalgam" and "SharkRift" and the
+project identity do **not** travel with the code license; see
+[BRAND.md](BRAND.md) for the perimeter, the v0.1.0 GPL→BSD relicensing note,
+and the honest state of the trademarks.

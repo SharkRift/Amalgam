@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-3.0-only */
+/* SPDX-License-Identifier: BSD-3-Clause */
 /*
  * A C personality proving the ABI language boundary: this file declares a
  * FreeBSD-shaped graft using only the public header. Amalgam reads the

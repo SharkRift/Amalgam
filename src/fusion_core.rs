@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: BSD-3-Clause
 //! # Kernel-personality fusion core — host-testable
 //!
 //! The hybrid-kernel experiment asks a concrete question: given several

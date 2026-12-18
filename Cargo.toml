@@ -2,7 +2,7 @@
 name = "amalgam"
 version = "0.1.0"
 edition = "2021"
-license = "GPL-3.0-only"
+license = "BSD-3-Clause"
 authors = ["Nutmeg <nutmeg916@users.noreply.github.com>"]
 description = "An independent hybrid kernel: fuse personalities and C/Rust kernel grafts into a tiny carrier"
 repository = "https://github.com/SharkRift/Amalgam"

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: BSD-3-Clause
 //! `amalgam-demo`: host-side, one-command proof of the fusion pipeline.
 //!
 //! Three forge runs plus three graft views, printing who won each subsystem

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: BSD-3-Clause
 //! # SMP core — host-testable topology and bring-up state machine
 //!
 //! Malus boots through a PVH note: firmware drops one processor (the BSP)

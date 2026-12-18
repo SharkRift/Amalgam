@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: BSD-3-Clause
 //! # Amalgam — an independent hybrid kernel
 //!
 //! Amalgam fuses several kernel *personalities* (seL4, Zephyr, Redox, Malus)

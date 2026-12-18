@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: BSD-3-Clause
 //! # Dispatch core — fused winners become callable services
 //!
 //! `graft_core` decides who won each capability. This module makes that

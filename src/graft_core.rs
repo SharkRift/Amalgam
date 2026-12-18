@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: BSD-3-Clause
 //! # Graft core — plug foreign kernels into a tiny Amalgam carrier
 //!
 //! Amalgam's own logic stays small. Large kernels — XNU/Darwin, Linux,
