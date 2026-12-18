@@ -8,6 +8,7 @@ distinct ones are kept, and subsystems nobody requested are pruned.
 - Name and marks: reserved, not covered by the code license. See [BRAND.md](BRAND.md).
 - Owner: [Nutmeg](https://github.com/nutmeg916), under [SharkRift](https://github.com/SharkRift).
 - Full design: [AMALGAM.md](AMALGAM.md).
+- Funding and wallet plan: [FUNDING.md](FUNDING.md).
 
 > Named after the alloy: several metals, one solid. Cinnabar, Rime and Quench
 > are siblings in the same SharkRift materials family.
